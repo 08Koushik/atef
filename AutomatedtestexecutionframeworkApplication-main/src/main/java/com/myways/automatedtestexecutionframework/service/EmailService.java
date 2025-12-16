@@ -1,5 +1,6 @@
 package com.myways.automatedtestexecutionframework.service;
 
+import com.myways.automatedtestexecutionframework.entity.TestExecution;
 import jakarta.annotation.PostConstruct;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.InternetAddress;
@@ -42,7 +43,24 @@ public class EmailService {
                 .map(String::trim)
                 .toArray(String[]::new);
     }
+    public void sendFailureEmail(TestExecution exec) {
 
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom(from);
+        message.setTo(defaultRecipients.split(","));
+        message.setSubject("❌ Test Failed: " + exec.getTriggeredBy());
+
+        message.setText(
+                "Test Execution Failed\n\n" +
+                        "Test Name: " + exec.getTriggeredBy() + "\n" +
+                        "Execution Mode: " + exec.getExecutionMode() + "\n" +
+                        "Error: " + exec.getErrorMessage() + "\n" +
+                        "Started At: " + exec.getStartedAt() + "\n" +
+                        "Completed At: " + exec.getCompletedAt()
+        );
+
+        mailSender.send(message);
+    }
     private boolean isValidEmail(String email) {
         try {
             InternetAddress address = new InternetAddress(email);
