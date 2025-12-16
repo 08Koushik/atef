@@ -29,6 +29,9 @@ public class TestIntegrationService {
     @Autowired
     private TestResultRepository testResultRepository;
 
+    @Autowired
+    private EmailService emailService;
+
     @Value("${app.reports.path:./reports}")
     private String reportsPath;
 
@@ -62,7 +65,9 @@ public class TestIntegrationService {
         } else {
             ApiAdapter.runApiTest(tc.getEndpoint(), exec, reportsDir);
         }
-
+        if ("FAILED".equalsIgnoreCase(exec.getStatus())) {
+            emailService.sendFailureEmail(exec);
+        }
         long end = System.currentTimeMillis();
         long durationSeconds = (end - start) / 1000;
 
