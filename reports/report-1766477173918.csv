@@ -1,0 +1,10 @@
+id,suiteName,status,startedAt,completedAt,errorMessage
+1,single-run,PENDING,2025-12-19 17:17:31,,
+2,single-run,PENDING,2025-12-19 17:17:35,,
+3,single-run,PENDING,2025-12-23 13:34:19,,
+4,single-run,PENDING,2025-12-23 13:34:55,,
+5,single-run,PENDING,2025-12-23 13:34:58,,
+6,,FAILED,,,
+7,single-run,PENDING,2025-12-23 13:34:58,,
+8,,FAILED,,,
+9,,FAILED,,,
